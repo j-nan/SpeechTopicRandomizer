@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persuasive Speech Topic Randomizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Using Inter font */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom styles for the generated topic box for a "pop" effect */
+        #topicDisplay.pop {
+            animation: pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes pop-in {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 flex items-center justify-center min-h-screen">
+    
+    <div class="container mx-auto p-6 max-w-2xl text-center">
+        
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-2xl p-8 md:p-12">
+            
+            <!-- Header -->
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">
+                Speech Topic Randomizer
+            </h1>
+            <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+                Stuck on a topic? Click the button below to get a random persuasive speech prompt!
+            </p>
+            
+            <!-- Button -->
+            <button id="randomizeButton" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-8 rounded-lg shadow-lg transform transition-transform duration-150 ease-in-out hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:focus:ring-indigo-800 text-xl">
+                Get a Random Topic
+            </button>
+            
+            <!-- Topic Display Area -->
+            <div id="topicContainer" class="mt-10 min-h-[150px] flex items-center justify-center p-6 bg-gray-50 dark:bg-gray-700 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600">
+                <p id="topicDisplay" class="text-2xl font-semibold text-gray-700 dark:text-gray-200">
+                    Your topic will appear here...
+                </p>
+            </div>
+            
+        </div>
+        
+    </div>
+
+    <script>
+        // List of persuasive speech topics
+        const topics = [
+            // General
+            "Legalization and decriminalization of marijuana",
+            "Students should be given textbooks for free",
+            "Colleges should provide free parking to students",
+            "Funding towards space exploration should be decreased exponentially, if not completely discontinued",
+            "Parents should not have access to their children’s grades",
+            "Can money buy happiness?",
+            "You should read more books",
+            "The legal age of adulthood should be changed to 21 (US)",
+            "The drinking and smoking ages should be lowered to 18 (US)",
+            "The moon landing: real or fake?",
+
+            // Health
+            "The ethics behind abortion – should it be legalized in all 50 states?",
+            "Are non-GMO foods really more beneficial?",
+            "Are energy drinks good for you?",
+            "Why breakfast is the most important meal of your day",
+            "Schools should (or shouldn’t) teach sex education",
+            "The dangers of e-cigarettes, vapes, and Juuls to our health",
+            "Plastic surgery should only be used on people who have been affected by appearance changing incidents and those who need it for their health – it should not be cosmetic",
+            "Should we put more focus on developing widely accessible oral male birth control, or should it be up to the woman?",
+            "Is the hybrid health care system as adopted in the US the best system for society?",
+            "Should euthanasia be decriminalized?",
+
+            // Religion
+            "Is it ethical to allow teen marriages in church?",
+            "Christian views on same-sex marriage",
+            "Should religious businesses be allowed to withhold services to gay people?",
+            "Should the church and the state truly be separate? Is that possible?",
+            "Is atheism a threat to society?",
+            "Should all schools teach some form of religion as part of their curriculum?",
+            "What are the religious views on cloning?",
+            "Can religion be attributed as the cause of most social and political conflicts in history?",
+            "Do Heaven and Hell really exist?",
+            "Does being a “good person” and being kind to others mean you will automatically get into Heaven?",
+
+            // Arts
+            "Should schools enforce an art curriculum?",
+            "How can we make art be seen on a level playing field with subjects like math or science? Should they be seen equally?",
+            "Is a picture really worth 1,000 words?",
+            "Is political art an effective form of protest?",
+            "Should graffiti be considered art?",
+            "Importance of making museums free",
+            "Should offensive or inappropriate language be taken out of classic literature?",
+            "How do we measure talent when art is incredibly subjective?",
+            "Is photography an art form?",
+            "Should artists stop charging for their work?",
+
+            // Sports
+            "Are college sports coaches making too much money?",
+            "Should college athletes receive “special treatment”? (i.e. extra time on assignments, leniency, extra help outside of class, etc)",
+            "Co-ed sports – should we begin trying to make co-ed sports the standard and start to eliminate women’s and men’s leagues?",
+            "The gender pay gap in sports…female athletes getting paid less than male athletes even if the team is performing better on average",
+            "How to help eliminate homophobia in sports",
+            "Should women’s sports teams exclusively be coached by female coaches?",
+            "How should transgender people fit into competition (i.e. should they be forced to play in groups of their assigned gender at birth or the gender they identity with? Separate leagues?)",
+            "Sha’Carri Richardson being suspended from the Olympics because she tested positive for having marijuana in her system",
+            "Male athletes receiving more media coverage than female athletes",
+            "Should sports teams with names or mascots who have a history rooted in racism be forced to change their names or mascots?",
+
+            // Economics
+            "How free trade agreements benefit or harm workers",
+            "Who is to blame for rising energy prices?",
+            "Should the minimum wage be higher? Fixed between all states? Completely eliminated?",
+            "Should protectionist measures against big corporations be more encouraged?",
+            "Is the World Bank productive?",
+            "All interns should be paid",
+            "Why should imported products come with an extra tax?",
+            "Should the US include sales tax in their price tags?",
+            "Is it the responsibility of the government to provide housing for the homeless?",
+            "Should minimum wage be raised in correlation to gas prices rising?",
+
+            // Entertainment
+            "Beauty pageants are unethical and cause young girls to develop self-image issues",
+            "Can television be used as an educational tool, or is it inhibiting young people from being able to properly focus?",
+            "The entertainment industry is harmful to self-image and confidence",
+            "Reality shows are toxic and should be banned from television",
+            "Social media is one of the leading sources of fake news",
+            "Social media influencers are a detriment to society",
+            "Cancel culture is negatively impacting us",
+            "Advertisements on social media and in print are some of the leading causes of self-image issues in teens",
+            "The entertainment industry upholds the sexualization of women",
+            "Listening to music can have many positive impacts on your day-to-day life and overall mood",
+
+            // Academics
+            "Attending college should be free",
+            "There should be a system in place where students can have free access to a set of college-level courses to decide if college is right for them before investing thousands of dollars",
+            "Would eliminating the possibility of tenure improve or worsen higher education?",
+            "Should same-sex institutions be banned?",
+            "Should all schools be required to include some courses surrounding the importance of mental health?",
+            "Benefits (or downfalls) of year-round schooling at any grade level",
+            "Should all schools in the US change to the metric system?",
+            "Open note tests are more beneficial to students’ learning than closed-book tests",
+            "Should schools get rid of grades to eliminate grade-related stress? What about making the standards for certain grades the same across all universities to ensure certain standards of education?",
+            "Should we completely eliminate standardized testing for all institutions?",
+
+            // Ethics
+            "Should you be allowed to take back an animal you adopted from a shelter?",
+            "Is it okay for children under 17 to see an R-rated movie if they are accompanied by an adult?",
+            "Should individuals be forced to stand for the national anthem?",
+            "Should insurance companies/employers be forced to cover birth control if it conflicts with personal religious beliefs?",
+            "Zoos and circuses as forms of animal abuse that gains a profit",
+            "The ethics behind IVF or gene-selecting in babies",
+            "Should we work to hold celebrities and influencers accountable if they promote products that are harmful, even if they don’t actually use the product and are just profiting off the endorsement?",
+            "Should violent video games be banned and discontinued for promoting violence?",
+            "The harm childhood actors face as they grow up, and how to prevent it",
+            "Slurs and offensive/racist language should be banned from TV and movies, even if they fit the context of the story",
+
+            // Environment
+            "Plastic bags are incredibly harmful to our planet, and we should try to stop using them",
+            "Hunting is detrimental to biodiversity",
+            "Climate change is killing our planet",
+            "Climate change is causing a great influx in immigration",
+            "Electric cars are the way of the future",
+            "How household and industrial waste is harming our planet",
+            "Prevention of wildfires",
+            "How and why to enforce reduce, reuse, recycle",
+            "The ethics behind becoming vegetarian or vegan to help the environment",
+            "Should we ban oil drilling in Alaska?",
+
+            // Fashion
+            "Colors in fashion should not be attributed to any gender",
+            "Fast fashion is unethical",
+            "Sustainable fashion is too expensive to fill your closet with",
+            "The fashion industry is toxic",
+            "The fashion industry negatively affects self-image and beauty standards",
+            "The desire for name-brand items is classist",
+            "Articles of clothing should not be gendered (i.e. dresses should not be just for girls/women)",
+            "Fashion is one of the best ways to express who you are",
+            "The fashion industry can encourage appropriation of cultural clothing",
+            "Uniforms should be required (or banned) at all educational institutions",
+
+            // Motivation
+            "How to let go of the past",
+            "The power of positive thinking",
+            "Bullet journaling is the future",
+            "How to turn weaknesses into strengths",
+            "How to manage your expectations",
+            "The difference between winning and succeeding",
+            "The power of hobbies",
+            "Breaking bad habits",
+            "Starting your day with affirmations can better your future",
+            "Should schools get rid of homework requirements?",
+
+            // Travel
+            "Traveling lowers stress levels",
+            "Traveling encourages a healthier lifestyle because it forces you to be more active",
+            "Studying abroad should be encouraged (maybe even required) at a university level to encourage cultural immersion",
+            "Travel should be required for students studying a foreign language to encourage a better grasp of the language",
+            "Traveling opens up more beneficial networking opportunities than looking only in your surrounding community",
+            "Traveling can become addictive, which can have harmful consequences",
+            "Traveling can make you appreciate your home more",
+            "Vaccination requirements should (or shouldn’t) be enforced around the world after COVID-19",
+            "Eco-tourism is important for sustainable development across the world",
+            "Airplane tickets should be cheaper, and prices should not vary depending on what website you buy them from",
+
+            // Technology
+            "Using drones to deliver packages rather than services like UPS, Amazon, etc.",
+            "Self-driving cars: a good idea or a safety hazard?",
+            "Desktop computers are obsolete",
+            "The internet should be censored",
+            "All published books should also have a PDF available",
+            "Hybrid vehicles safe energy",
+            "Depending on technology makes people lazy and complacent",
+            "Identity chips should be inserted in everyone at birth",
+            "E-books should (or shouldn’t) replace paper books",
+            "All social networking apps should be forced to provide a way to verify every user’s identity to limit instances of catfishing"
+        ];
+
+        // Get elements from the DOM
+        const button = document.getElementById('randomizeButton');
+        const topicDisplay = document.getElementById('topicDisplay');
+        let lastTopicIndex = -1;
+
+        // Function to get a new random topic
+        function getRandomTopic() {
+            let newTopicIndex;
+            
+            // Ensure the new topic is different from the last one if possible
+            if (topics.length > 1) {
+                do {
+                    newTopicIndex = Math.floor(Math.random() * topics.length);
+                } while (newTopicIndex === lastTopicIndex);
+            } else {
+                newTopicIndex = 0;
+            }
+
+            lastTopicIndex = newTopicIndex;
+            const randomTopic = topics[newTopicIndex];
+            
+            // Display the new topic with a "pop" animation
+            topicDisplay.textContent = randomTopic;
+            topicDisplay.classList.remove('pop');
+            // This force-reflow trick is needed to restart the animation
+            void topicDisplay.offsetWidth; 
+            topicDisplay.classList.add('pop');
+        }
+
+        // Add click event listener to the button
+        button.addEventListener('click', getRandomTopic);
+    </script>
+</body>
+</html>
